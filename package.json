@@ -27,10 +27,9 @@
     "@alexgorbatchev/typescript-ai-policy": "^13.0.0",
     "@types/bun": "^1.4.2",
     "@types/node": "^22.20.2",
-    "@typescript/native": "npm:typescript@^7.0.2",
     "oxfmt": "^0.67.0",
     "oxlint": "^1.82.0",
-    "typescript": "^6.0.2"
+    "typescript": "7.1.0-beta"
   },
   "author": "Alex Gorbatchev",
   "license": "MIT",
