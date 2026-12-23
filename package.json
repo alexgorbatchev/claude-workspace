@@ -24,7 +24,7 @@
     "commander": "^14.0.3"
   },
   "devDependencies": {
-    "@alexgorbatchev/typescript-ai-policy": "^13.0.0",
+    "@alexgorbatchev/typescript-ai-policy": "github:alexgorbatchev/typescript-ai-policy#d2f30448d37280a4242d76f98aa90fb8ebfeb65a",
     "@types/bun": "^1.4.2",
     "@types/node": "^22.20.2",
     "oxfmt": "^0.67.0",
