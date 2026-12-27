@@ -14,8 +14,8 @@
   ],
   "scripts": {
     "build": "bun build src/main.ts --outfile dist/index.js --target node --banner '#!/usr/bin/env node'",
-    "check": "bun --bun oxfmt --check . && bun --bun oxlint . && tsc --noEmit",
-    "fix": "bun --bun oxfmt --write .",
+    "check": "bun fmt --no-script --check . && bun lint --no-script --deny-warnings . && bun check --no-script",
+    "fix": "bun fmt --no-script .",
     "test": "bun test",
     "test:local": "bun run scripts/test-local.ts",
     "test:worktree": "bun run scripts/test-worktree.ts"
@@ -24,12 +24,9 @@
     "commander": "^14.0.3"
   },
   "devDependencies": {
-    "@alexgorbatchev/typescript-ai-policy": "github:alexgorbatchev/typescript-ai-policy#38c4b9138f57c0dcd3ebd7119cb38dc4d5c4e78c",
+    "@alexgorbatchev/typescript-ai-policy": "github:alexgorbatchev/typescript-ai-policy#c89246c09538b25e177d9184fa3a92d932f66615",
     "@types/bun": "^1.5.0",
-    "@types/node": "^22.20.8",
-    "oxfmt": "^0.84.0",
-    "oxlint": "^1.99.0",
-    "typescript": "7.1.2"
+    "@types/node": "^22.20.8"
   },
   "author": "Alex Gorbatchev",
   "license": "MIT",
