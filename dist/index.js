@@ -8,13 +8,13 @@ var __exportCjs = (target, getters, setters) => {
       get: getters[name],
       set: setters[name],
       enumerable: true,
-      configurable: true
+      configurable: true,
     });
 };
 var __require = /* @__PURE__ */ createRequire(import.meta.url);
 
 // node_modules/commander/lib/error.js
-var require_error = __commonJS(function(exports) {
+var require_error = __commonJS(function (exports) {
   class CommanderError extends Error {
     constructor(exitCode, code, message) {
       super(message);
@@ -38,7 +38,7 @@ var require_error = __commonJS(function(exports) {
 });
 
 // node_modules/commander/lib/argument.js
-var require_argument = __commonJS(function(exports) {
+var require_argument = __commonJS(function (exports) {
   var { InvalidArgumentError } = require_error();
 
   class Argument {
@@ -118,7 +118,7 @@ var require_argument = __commonJS(function(exports) {
 });
 
 // node_modules/commander/lib/help.js
-var require_help = __commonJS(function(exports) {
+var require_help = __commonJS(function (exports) {
   var { humanReadableArgName } = require_argument();
 
   class Help {
@@ -171,10 +171,9 @@ var require_help = __commonJS(function(exports) {
       return visibleOptions;
     }
     visibleGlobalOptions(cmd) {
-      if (!this.showGlobalOptions)
-        return [];
+      if (!this.showGlobalOptions) return [];
       const globalOptions = [];
-      for (let ancestorCmd = cmd.parent;ancestorCmd; ancestorCmd = ancestorCmd.parent) {
+      for (let ancestorCmd = cmd.parent; ancestorCmd; ancestorCmd = ancestorCmd.parent) {
         const visibleOptions = ancestorCmd.options.filter((option) => !option.hidden);
         globalOptions.push(...visibleOptions);
       }
@@ -196,7 +195,12 @@ var require_help = __commonJS(function(exports) {
     }
     subcommandTerm(cmd) {
       const args = cmd.registeredArguments.map((arg) => humanReadableArgName(arg)).join(" ");
-      return cmd._name + (cmd._aliases[0] ? "|" + cmd._aliases[0] : "") + (cmd.options.length ? " [options]" : "") + (args ? " " + args : "");
+      return (
+        cmd._name +
+        (cmd._aliases[0] ? "|" + cmd._aliases[0] : "") +
+        (cmd.options.length ? " [options]" : "") +
+        (args ? " " + args : "")
+      );
     }
     optionTerm(option) {
       return option.flags;
@@ -230,7 +234,7 @@ var require_help = __commonJS(function(exports) {
         cmdName = cmdName + "|" + cmd._aliases[0];
       }
       let ancestorCmdNames = "";
-      for (let ancestorCmd = cmd.parent;ancestorCmd; ancestorCmd = ancestorCmd.parent) {
+      for (let ancestorCmd = cmd.parent; ancestorCmd; ancestorCmd = ancestorCmd.parent) {
         ancestorCmdNames = ancestorCmd.name() + " " + ancestorCmdNames;
       }
       return ancestorCmdNames + cmdName + " " + cmd.usage();
@@ -247,7 +251,8 @@ var require_help = __commonJS(function(exports) {
         extraInfo.push(`choices: ${option.argChoices.map((choice) => JSON.stringify(choice)).join(", ")}`);
       }
       if (option.defaultValue !== undefined) {
-        const showDefault = option.required || option.optional || option.isBoolean() && typeof option.defaultValue === "boolean";
+        const showDefault =
+          option.required || option.optional || (option.isBoolean() && typeof option.defaultValue === "boolean");
         if (showDefault) {
           extraInfo.push(`default: ${option.defaultValueDescription || JSON.stringify(option.defaultValue)}`);
         }
@@ -285,16 +290,14 @@ var require_help = __commonJS(function(exports) {
       return argument.description;
     }
     formatItemList(heading, items, helper) {
-      if (items.length === 0)
-        return [];
+      if (items.length === 0) return [];
       return [helper.styleTitle(heading), ...items, ""];
     }
     groupItems(unsortedItems, visibleItems, getGroup) {
-      const result = new Map;
+      const result = new Map();
       unsortedItems.forEach((item) => {
         const group = getGroup(item);
-        if (!result.has(group))
-          result.set(group, []);
+        if (!result.has(group)) result.set(group, []);
       });
       visibleItems.forEach((item) => {
         const group = getGroup(item);
@@ -311,38 +314,52 @@ var require_help = __commonJS(function(exports) {
       function callFormatItem(term, description) {
         return helper.formatItem(term, termWidth, description, helper);
       }
-      let output = [
-        `${helper.styleTitle("Usage:")} ${helper.styleUsage(helper.commandUsage(cmd))}`,
-        ""
-      ];
+      let output = [`${helper.styleTitle("Usage:")} ${helper.styleUsage(helper.commandUsage(cmd))}`, ""];
       const commandDescription = helper.commandDescription(cmd);
       if (commandDescription.length > 0) {
-        output = output.concat([
-          helper.boxWrap(helper.styleCommandDescription(commandDescription), helpWidth),
-          ""
-        ]);
+        output = output.concat([helper.boxWrap(helper.styleCommandDescription(commandDescription), helpWidth), ""]);
       }
       const argumentList = helper.visibleArguments(cmd).map((argument) => {
-        return callFormatItem(helper.styleArgumentTerm(helper.argumentTerm(argument)), helper.styleArgumentDescription(helper.argumentDescription(argument)));
+        return callFormatItem(
+          helper.styleArgumentTerm(helper.argumentTerm(argument)),
+          helper.styleArgumentDescription(helper.argumentDescription(argument)),
+        );
       });
       output = output.concat(this.formatItemList("Arguments:", argumentList, helper));
-      const optionGroups = this.groupItems(cmd.options, helper.visibleOptions(cmd), (option) => option.helpGroupHeading ?? "Options:");
+      const optionGroups = this.groupItems(
+        cmd.options,
+        helper.visibleOptions(cmd),
+        (option) => option.helpGroupHeading ?? "Options:",
+      );
       optionGroups.forEach((options, group) => {
         const optionList = options.map((option) => {
-          return callFormatItem(helper.styleOptionTerm(helper.optionTerm(option)), helper.styleOptionDescription(helper.optionDescription(option)));
+          return callFormatItem(
+            helper.styleOptionTerm(helper.optionTerm(option)),
+            helper.styleOptionDescription(helper.optionDescription(option)),
+          );
         });
         output = output.concat(this.formatItemList(group, optionList, helper));
       });
       if (helper.showGlobalOptions) {
         const globalOptionList = helper.visibleGlobalOptions(cmd).map((option) => {
-          return callFormatItem(helper.styleOptionTerm(helper.optionTerm(option)), helper.styleOptionDescription(helper.optionDescription(option)));
+          return callFormatItem(
+            helper.styleOptionTerm(helper.optionTerm(option)),
+            helper.styleOptionDescription(helper.optionDescription(option)),
+          );
         });
         output = output.concat(this.formatItemList("Global Options:", globalOptionList, helper));
       }
-      const commandGroups = this.groupItems(cmd.commands, helper.visibleCommands(cmd), (sub) => sub.helpGroup() || "Commands:");
+      const commandGroups = this.groupItems(
+        cmd.commands,
+        helper.visibleCommands(cmd),
+        (sub) => sub.helpGroup() || "Commands:",
+      );
       commandGroups.forEach((commands, group) => {
         const commandList = commands.map((sub) => {
-          return callFormatItem(helper.styleSubcommandTerm(helper.subcommandTerm(sub)), helper.styleSubcommandDescription(helper.subcommandDescription(sub)));
+          return callFormatItem(
+            helper.styleSubcommandTerm(helper.subcommandTerm(sub)),
+            helper.styleSubcommandDescription(helper.subcommandDescription(sub)),
+          );
         });
         output = output.concat(this.formatItemList(group, commandList, helper));
       });
@@ -356,15 +373,15 @@ var require_help = __commonJS(function(exports) {
       return str;
     }
     styleUsage(str) {
-      return str.split(" ").map((word) => {
-        if (word === "[options]")
-          return this.styleOptionText(word);
-        if (word === "[command]")
-          return this.styleSubcommandText(word);
-        if (word[0] === "[" || word[0] === "<")
-          return this.styleArgumentText(word);
-        return this.styleCommandText(word);
-      }).join(" ");
+      return str
+        .split(" ")
+        .map((word) => {
+          if (word === "[options]") return this.styleOptionText(word);
+          if (word === "[command]") return this.styleSubcommandText(word);
+          if (word[0] === "[" || word[0] === "<") return this.styleArgumentText(word);
+          return this.styleCommandText(word);
+        })
+        .join(" ");
     }
     styleCommandDescription(str) {
       return this.styleDescriptionText(str);
@@ -385,13 +402,14 @@ var require_help = __commonJS(function(exports) {
       return this.styleOptionText(str);
     }
     styleSubcommandTerm(str) {
-      return str.split(" ").map((word) => {
-        if (word === "[options]")
-          return this.styleOptionText(word);
-        if (word[0] === "[" || word[0] === "<")
-          return this.styleArgumentText(word);
-        return this.styleSubcommandText(word);
-      }).join(" ");
+      return str
+        .split(" ")
+        .map((word) => {
+          if (word === "[options]") return this.styleOptionText(word);
+          if (word[0] === "[" || word[0] === "<") return this.styleArgumentText(word);
+          return this.styleSubcommandText(word);
+        })
+        .join(" ");
     }
     styleArgumentTerm(str) {
       return this.styleArgumentText(str);
@@ -409,7 +427,12 @@ var require_help = __commonJS(function(exports) {
       return str;
     }
     padWidth(cmd, helper) {
-      return Math.max(helper.longestOptionTermLength(cmd, helper), helper.longestGlobalOptionTermLength(cmd, helper), helper.longestSubcommandTermLength(cmd, helper), helper.longestArgumentTermLength(cmd, helper));
+      return Math.max(
+        helper.longestOptionTermLength(cmd, helper),
+        helper.longestGlobalOptionTermLength(cmd, helper),
+        helper.longestSubcommandTermLength(cmd, helper),
+        helper.longestArgumentTermLength(cmd, helper),
+      );
     }
     preformatted(str) {
       return /\n[^\S\r\n]/.test(str);
@@ -417,8 +440,7 @@ var require_help = __commonJS(function(exports) {
     formatItem(term, termWidth, description, helper) {
       const itemIndent = 2;
       const itemIndentStr = " ".repeat(itemIndent);
-      if (!description)
-        return itemIndentStr + term;
+      if (!description) return itemIndentStr + term;
       const paddedTerm = term.padEnd(termWidth + term.length - helper.displayWidth(term));
       const spacerWidth = 2;
       const helpWidth = this.helpWidth ?? 80;
@@ -428,15 +450,25 @@ var require_help = __commonJS(function(exports) {
         formattedDescription = description;
       } else {
         const wrappedDescription = helper.boxWrap(description, remainingWidth);
-        formattedDescription = wrappedDescription.replace(/\n/g, `
-` + " ".repeat(termWidth + spacerWidth));
+        formattedDescription = wrappedDescription.replace(
+          /\n/g,
+          `
+` + " ".repeat(termWidth + spacerWidth),
+        );
       }
-      return itemIndentStr + paddedTerm + " ".repeat(spacerWidth) + formattedDescription.replace(/\n/g, `
-${itemIndentStr}`);
+      return (
+        itemIndentStr +
+        paddedTerm +
+        " ".repeat(spacerWidth) +
+        formattedDescription.replace(
+          /\n/g,
+          `
+${itemIndentStr}`,
+        )
+      );
     }
     boxWrap(str, width) {
-      if (width < this.minWidthToWrap)
-        return str;
+      if (width < this.minWidthToWrap) return str;
       const rawLines = str.split(/\r\n|\n/);
       const chunkPattern = /[\s]*[^\s]+/g;
       const wrappedLines = [];
@@ -475,7 +507,7 @@ ${itemIndentStr}`);
 });
 
 // node_modules/commander/lib/option.js
-var require_option = __commonJS(function(exports) {
+var require_option = __commonJS(function (exports) {
   var { InvalidArgumentError } = require_error();
 
   class Option {
@@ -587,9 +619,9 @@ var require_option = __commonJS(function(exports) {
 
   class DualOptions {
     constructor(options) {
-      this.positiveOptions = new Map;
-      this.negativeOptions = new Map;
-      this.dualOptions = new Set;
+      this.positiveOptions = new Map();
+      this.negativeOptions = new Map();
+      this.dualOptions = new Set();
       options.forEach((option) => {
         if (option.negate) {
           this.negativeOptions.set(option.attributeName(), option);
@@ -605,8 +637,7 @@ var require_option = __commonJS(function(exports) {
     }
     valueFromOption(value, option) {
       const optionKey = option.attributeName();
-      if (!this.dualOptions.has(optionKey))
-        return true;
+      if (!this.dualOptions.has(optionKey)) return true;
       const preset = this.negativeOptions.get(optionKey).presetArg;
       const negativeValue = preset !== undefined ? preset : false;
       return option.negate === (negativeValue === value);
@@ -623,12 +654,9 @@ var require_option = __commonJS(function(exports) {
     const shortFlagExp = /^-[^-]$/;
     const longFlagExp = /^--[^-]/;
     const flagParts = flags.split(/[ |,]+/).concat("guard");
-    if (shortFlagExp.test(flagParts[0]))
-      shortFlag = flagParts.shift();
-    if (longFlagExp.test(flagParts[0]))
-      longFlag = flagParts.shift();
-    if (!shortFlag && shortFlagExp.test(flagParts[0]))
-      shortFlag = flagParts.shift();
+    if (shortFlagExp.test(flagParts[0])) shortFlag = flagParts.shift();
+    if (longFlagExp.test(flagParts[0])) longFlag = flagParts.shift();
+    if (!shortFlag && shortFlagExp.test(flagParts[0])) shortFlag = flagParts.shift();
     if (!shortFlag && longFlagExp.test(flagParts[0])) {
       shortFlag = longFlag;
       longFlag = flagParts.shift();
@@ -659,20 +687,19 @@ var require_option = __commonJS(function(exports) {
 });
 
 // node_modules/commander/lib/suggestSimilar.js
-var require_suggestSimilar = __commonJS(function(exports) {
+var require_suggestSimilar = __commonJS(function (exports) {
   var maxDistance = 3;
   function editDistance(a, b) {
-    if (Math.abs(a.length - b.length) > maxDistance)
-      return Math.max(a.length, b.length);
+    if (Math.abs(a.length - b.length) > maxDistance) return Math.max(a.length, b.length);
     const d = [];
-    for (let i = 0;i <= a.length; i++) {
+    for (let i = 0; i <= a.length; i++) {
       d[i] = [i];
     }
-    for (let j = 0;j <= b.length; j++) {
+    for (let j = 0; j <= b.length; j++) {
       d[0][j] = j;
     }
-    for (let j = 1;j <= b.length; j++) {
-      for (let i = 1;i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      for (let i = 1; i <= a.length; i++) {
         let cost = 1;
         if (a[i - 1] === b[j - 1]) {
           cost = 0;
@@ -688,8 +715,7 @@ var require_suggestSimilar = __commonJS(function(exports) {
     return d[a.length][b.length];
   }
   function suggestSimilar(word, candidates) {
-    if (!candidates || candidates.length === 0)
-      return "";
+    if (!candidates || candidates.length === 0) return "";
     candidates = Array.from(new Set(candidates));
     const searchingOptions = word.startsWith("--");
     if (searchingOptions) {
@@ -700,8 +726,7 @@ var require_suggestSimilar = __commonJS(function(exports) {
     let bestDistance = maxDistance;
     const minSimilarity = 0.4;
     candidates.forEach((candidate) => {
-      if (candidate.length <= 1)
-        return;
+      if (candidate.length <= 1) return;
       const distance = editDistance(word, candidate);
       const length = Math.max(word.length, candidate.length);
       const similarity = (length - distance) / length;
@@ -732,7 +757,7 @@ var require_suggestSimilar = __commonJS(function(exports) {
 });
 
 // node_modules/commander/lib/command.js
-var require_command = __commonJS(function(exports) {
+var require_command = __commonJS(function (exports) {
   var EventEmitter = __require("node:events").EventEmitter;
   var childProcess = __require("node:child_process");
   var path = __require("node:path");
@@ -783,11 +808,11 @@ var require_command = __commonJS(function(exports) {
         writeOut: (str) => process.stdout.write(str),
         writeErr: (str) => process.stderr.write(str),
         outputError: (str, write) => write(str),
-        getOutHelpWidth: () => process.stdout.isTTY ? process.stdout.columns : undefined,
-        getErrHelpWidth: () => process.stderr.isTTY ? process.stderr.columns : undefined,
+        getOutHelpWidth: () => (process.stdout.isTTY ? process.stdout.columns : undefined),
+        getErrHelpWidth: () => (process.stderr.isTTY ? process.stderr.columns : undefined),
         getOutHasColors: () => useColor() ?? (process.stdout.isTTY && process.stdout.hasColors?.()),
         getErrHasColors: () => useColor() ?? (process.stderr.isTTY && process.stderr.hasColors?.()),
-        stripColor: (str) => stripColor(str)
+        stripColor: (str) => stripColor(str),
       };
       this._hidden = false;
       this._helpOption = undefined;
@@ -814,7 +839,7 @@ var require_command = __commonJS(function(exports) {
     }
     _getCommandAndAncestors() {
       const result = [];
-      for (let command = this;command; command = command.parent) {
+      for (let command = this; command; command = command.parent) {
         result.push(command);
       }
       return result;
@@ -833,43 +858,37 @@ var require_command = __commonJS(function(exports) {
         cmd.description(desc);
         cmd._executableHandler = true;
       }
-      if (opts.isDefault)
-        this._defaultCommandName = cmd._name;
+      if (opts.isDefault) this._defaultCommandName = cmd._name;
       cmd._hidden = !!(opts.noHelp || opts.hidden);
       cmd._executableFile = opts.executableFile || null;
-      if (args)
-        cmd.arguments(args);
+      if (args) cmd.arguments(args);
       this._registerCommand(cmd);
       cmd.parent = this;
       cmd.copyInheritedSettings(this);
-      if (desc)
-        return this;
+      if (desc) return this;
       return cmd;
     }
     createCommand(name) {
       return new Command(name);
     }
     createHelp() {
-      return Object.assign(new Help, this.configureHelp());
+      return Object.assign(new Help(), this.configureHelp());
     }
     configureHelp(configuration) {
-      if (configuration === undefined)
-        return this._helpConfiguration;
+      if (configuration === undefined) return this._helpConfiguration;
       this._helpConfiguration = configuration;
       return this;
     }
     configureOutput(configuration) {
-      if (configuration === undefined)
-        return this._outputConfiguration;
+      if (configuration === undefined) return this._outputConfiguration;
       this._outputConfiguration = {
         ...this._outputConfiguration,
-        ...configuration
+        ...configuration,
       };
       return this;
     }
     showHelpAfterError(displayHelp = true) {
-      if (typeof displayHelp !== "string")
-        displayHelp = !!displayHelp;
+      if (typeof displayHelp !== "string") displayHelp = !!displayHelp;
       this._showHelpAfterError = displayHelp;
       return this;
     }
@@ -883,10 +902,8 @@ var require_command = __commonJS(function(exports) {
 - specify the name in Command constructor or using .name()`);
       }
       opts = opts || {};
-      if (opts.isDefault)
-        this._defaultCommandName = cmd._name;
-      if (opts.noHelp || opts.hidden)
-        cmd._hidden = true;
+      if (opts.isDefault) this._defaultCommandName = cmd._name;
+      if (opts.noHelp || opts.hidden) cmd._hidden = true;
       this._registerCommand(cmd);
       cmd.parent = this;
       cmd._checkForBrokenPassThrough();
@@ -906,9 +923,12 @@ var require_command = __commonJS(function(exports) {
       return this;
     }
     arguments(names) {
-      names.trim().split(/ +/).forEach((detail) => {
-        this.argument(detail);
-      });
+      names
+        .trim()
+        .split(/ +/)
+        .forEach((detail) => {
+          this.argument(detail);
+        });
       return this;
     }
     addArgument(argument) {
@@ -935,14 +955,11 @@ var require_command = __commonJS(function(exports) {
       const helpDescription = description ?? "display help for command";
       const helpCommand = this.createCommand(helpName);
       helpCommand.helpOption(false);
-      if (helpArgs)
-        helpCommand.arguments(helpArgs);
-      if (helpDescription)
-        helpCommand.description(helpDescription);
+      if (helpArgs) helpCommand.arguments(helpArgs);
+      if (helpDescription) helpCommand.description(helpDescription);
       this._addImplicitHelpCommand = true;
       this._helpCommand = helpCommand;
-      if (enableOrNameAndArgs || description)
-        this._initCommandGroup(helpCommand);
+      if (enableOrNameAndArgs || description) this._initCommandGroup(helpCommand);
       return this;
     }
     addHelpCommand(helpCommand, deprecatedDescription) {
@@ -956,7 +973,8 @@ var require_command = __commonJS(function(exports) {
       return this;
     }
     _getHelpCommand() {
-      const hasImplicitHelpCommand = this._addImplicitHelpCommand ?? (this.commands.length && !this._actionHandler && !this._findCommand("help"));
+      const hasImplicitHelpCommand =
+        this._addImplicitHelpCommand ?? (this.commands.length && !this._actionHandler && !this._findCommand("help"));
       if (hasImplicitHelpCommand) {
         if (this._helpCommand === undefined) {
           this.helpCommand(undefined, undefined);
@@ -1026,7 +1044,8 @@ Expecting one of '${allowedValues.join("', '")}'`);
       }
     }
     _registerOption(option) {
-      const matchingOption = option.short && this._findOption(option.short) || option.long && this._findOption(option.long);
+      const matchingOption =
+        (option.short && this._findOption(option.short)) || (option.long && this._findOption(option.long));
       if (matchingOption) {
         const matchingFlag = option.long && this._findOption(option.long) ? option.long : option.short;
         throw new Error(`Cannot add option '${option.flags}'${this._name && ` to command '${this._name}'`} due to conflicting flag '${matchingFlag}'
@@ -1055,7 +1074,11 @@ Expecting one of '${allowedValues.join("', '")}'`);
       if (option.negate) {
         const positiveLongFlag = option.long.replace(/^--no-/, "--");
         if (!this._findOption(positiveLongFlag)) {
-          this.setOptionValueWithSource(name, option.defaultValue === undefined ? true : option.defaultValue, "default");
+          this.setOptionValueWithSource(
+            name,
+            option.defaultValue === undefined ? true : option.defaultValue,
+            "default",
+          );
         }
       } else if (option.defaultValue !== undefined) {
         this.setOptionValueWithSource(name, option.defaultValue, "default");
@@ -1142,7 +1165,9 @@ Expecting one of '${allowedValues.join("', '")}'`);
     }
     _checkForBrokenPassThrough() {
       if (this.parent && this._passThroughOptions && !this.parent._enablePositionalOptions) {
-        throw new Error(`passThroughOptions cannot be used for '${this._name}' without turning on enablePositionalOptions for parent command(s)`);
+        throw new Error(
+          `passThroughOptions cannot be used for '${this._name}' without turning on enablePositionalOptions for parent command(s)`,
+        );
       }
     }
     storeOptionsAsProperties(storeAsProperties = true) {
@@ -1195,7 +1220,12 @@ Expecting one of '${allowedValues.join("', '")}'`);
           parseOptions.from = "electron";
         }
         const execArgv2 = process.execArgv ?? [];
-        if (execArgv2.includes("-e") || execArgv2.includes("--eval") || execArgv2.includes("-p") || execArgv2.includes("--print")) {
+        if (
+          execArgv2.includes("-e") ||
+          execArgv2.includes("--eval") ||
+          execArgv2.includes("-p") ||
+          execArgv2.includes("--print")
+        ) {
           parseOptions.from = "eval";
         }
       }
@@ -1227,8 +1257,7 @@ Expecting one of '${allowedValues.join("', '")}'`);
         default:
           throw new Error(`unexpected parse option { from: '${parseOptions.from}' }`);
       }
-      if (!this._name && this._scriptPath)
-        this.nameFromFilename(this._scriptPath);
+      if (!this._name && this._scriptPath) this.nameFromFilename(this._scriptPath);
       this._name = this._name || "program";
       return userArgs;
     }
@@ -1255,7 +1284,7 @@ Expecting one of '${allowedValues.join("', '")}'`);
       this._savedState = {
         _name: this._name,
         _optionValues: { ...this._optionValues },
-        _optionValueSources: { ...this._optionValueSources }
+        _optionValueSources: { ...this._optionValueSources },
       };
     }
     restoreStateBeforeParse() {
@@ -1271,9 +1300,10 @@ Expecting one of '${allowedValues.join("', '")}'`);
       this.processedArgs = [];
     }
     _checkForMissingExecutable(executableFile, executableDir, subcommandName) {
-      if (fs.existsSync(executableFile))
-        return;
-      const executableDirMessage = executableDir ? `searched for local subcommand relative to directory '${executableDir}'` : "no directory for search for local subcommand, use .executableDir() to supply a custom directory";
+      if (fs.existsSync(executableFile)) return;
+      const executableDirMessage = executableDir
+        ? `searched for local subcommand relative to directory '${executableDir}'`
+        : "no directory for search for local subcommand, use .executableDir() to supply a custom directory";
       const executableMissing = `'${executableFile}' does not exist
  - if '${subcommandName}' is not meant to be an executable command, remove description parameter from '.command()' and use '.description()' instead
  - if the default executable name is not suitable, use the executableFile option to supply a custom name or path
@@ -1286,13 +1316,10 @@ Expecting one of '${allowedValues.join("', '")}'`);
       const sourceExt = [".js", ".ts", ".tsx", ".mjs", ".cjs"];
       function findFile(baseDir, baseName) {
         const localBin = path.resolve(baseDir, baseName);
-        if (fs.existsSync(localBin))
-          return localBin;
-        if (sourceExt.includes(path.extname(baseName)))
-          return;
+        if (fs.existsSync(localBin)) return localBin;
+        if (sourceExt.includes(path.extname(baseName))) return;
         const foundExt = sourceExt.find((ext) => fs.existsSync(`${localBin}${ext}`));
-        if (foundExt)
-          return `${localBin}${foundExt}`;
+        if (foundExt) return `${localBin}${foundExt}`;
         return;
       }
       this._checkForMissingMandatoryOptions();
@@ -1371,8 +1398,7 @@ Expecting one of '${allowedValues.join("', '")}'`);
     }
     _dispatchSubcommand(commandName, operands, unknown) {
       const subCommand = this._findCommand(commandName);
-      if (!subCommand)
-        this.help({ error: true });
+      if (!subCommand) this.help({ error: true });
       subCommand._prepareForParse();
       let promiseChain;
       promiseChain = this._chainOrCallSubCommandHook(promiseChain, subCommand, "preSubcommand");
@@ -1393,7 +1419,11 @@ Expecting one of '${allowedValues.join("', '")}'`);
       if (subCommand && !subCommand._executableHandler) {
         subCommand.help();
       }
-      return this._dispatchSubcommand(subcommandName, [], [this._getHelpOption()?.long ?? this._getHelpOption()?.short ?? "--help"]);
+      return this._dispatchSubcommand(
+        subcommandName,
+        [],
+        [this._getHelpOption()?.long ?? this._getHelpOption()?.short ?? "--help"],
+      );
     }
     _checkNumberOfArguments() {
       this.registeredArguments.forEach((arg, i) => {
@@ -1401,7 +1431,10 @@ Expecting one of '${allowedValues.join("', '")}'`);
           this.missingArgument(arg.name());
         }
       });
-      if (this.registeredArguments.length > 0 && this.registeredArguments[this.registeredArguments.length - 1].variadic) {
+      if (
+        this.registeredArguments.length > 0 &&
+        this.registeredArguments[this.registeredArguments.length - 1].variadic
+      ) {
         return;
       }
       if (this.args.length > this.registeredArguments.length) {
@@ -1451,11 +1484,14 @@ Expecting one of '${allowedValues.join("', '")}'`);
     _chainOrCallHooks(promise, event) {
       let result = promise;
       const hooks = [];
-      this._getCommandAndAncestors().reverse().filter((cmd) => cmd._lifeCycleHooks[event] !== undefined).forEach((hookedCommand) => {
-        hookedCommand._lifeCycleHooks[event].forEach((callback) => {
-          hooks.push({ hookedCommand, callback });
+      this._getCommandAndAncestors()
+        .reverse()
+        .filter((cmd) => cmd._lifeCycleHooks[event] !== undefined)
+        .forEach((hookedCommand) => {
+          hookedCommand._lifeCycleHooks[event].forEach((callback) => {
+            hooks.push({ hookedCommand, callback });
+          });
         });
-      });
       if (event === "postAction") {
         hooks.reverse();
       }
@@ -1545,8 +1581,7 @@ Expecting one of '${allowedValues.join("', '")}'`);
       }
     }
     _findCommand(name) {
-      if (!name)
-        return;
+      if (!name) return;
       return this.commands.find((cmd) => cmd._name === name || cmd._aliases.includes(name));
     }
     _findOption(arg) {
@@ -1571,7 +1606,9 @@ Expecting one of '${allowedValues.join("', '")}'`);
       });
       const optionsWithConflicting = definedNonDefaultOptions.filter((option) => option.conflictsWith.length > 0);
       optionsWithConflicting.forEach((option) => {
-        const conflictingAndDefined = definedNonDefaultOptions.find((defined) => option.conflictsWith.includes(defined.attributeName()));
+        const conflictingAndDefined = definedNonDefaultOptions.find((defined) =>
+          option.conflictsWith.includes(defined.attributeName()),
+        );
         if (conflictingAndDefined) {
           this._conflictingOption(option, conflictingAndDefined);
         }
@@ -1590,9 +1627,10 @@ Expecting one of '${allowedValues.join("', '")}'`);
         return arg.length > 1 && arg[0] === "-";
       }
       const negativeNumberArg = (arg) => {
-        if (!/^-(\d+|\d*\.\d+)(e[+-]?\d+)?$/.test(arg))
-          return false;
-        return !this._getCommandAndAncestors().some((cmd) => cmd.options.map((opt) => opt.short).some((short) => /^-\d$/.test(short)));
+        if (!/^-(\d+|\d*\.\d+)(e[+-]?\d+)?$/.test(arg)) return false;
+        return !this._getCommandAndAncestors().some((cmd) =>
+          cmd.options.map((opt) => opt.short).some((short) => /^-\d$/.test(short)),
+        );
       };
       let activeVariadicOption = null;
       let activeGroup = null;
@@ -1601,8 +1639,7 @@ Expecting one of '${allowedValues.join("', '")}'`);
         const arg = activeGroup ?? args[i++];
         activeGroup = null;
         if (arg === "--") {
-          if (dest === unknown)
-            dest.push(arg);
+          if (dest === unknown) dest.push(arg);
           dest.push(...args.slice(i));
           break;
         }
@@ -1616,8 +1653,7 @@ Expecting one of '${allowedValues.join("', '")}'`);
           if (option) {
             if (option.required) {
               const value = args[i++];
-              if (value === undefined)
-                this.optionMissingArgument(option);
+              if (value === undefined) this.optionMissingArgument(option);
               this.emit(`option:${option.name()}`, value);
             } else if (option.optional) {
               let value = null;
@@ -1635,7 +1671,7 @@ Expecting one of '${allowedValues.join("', '")}'`);
         if (arg.length > 2 && arg[0] === "-" && arg[1] !== "-") {
           const option = this._findOption(`-${arg[1]}`);
           if (option) {
-            if (option.required || option.optional && this._combineFlagAndOptionalValue) {
+            if (option.required || (option.optional && this._combineFlagAndOptionalValue)) {
               this.emit(`option:${option.name()}`, arg.slice(2));
             } else {
               this.emit(`option:${option.name()}`);
@@ -1655,7 +1691,11 @@ Expecting one of '${allowedValues.join("', '")}'`);
         if (dest === operands && maybeOption(arg) && !(this.commands.length === 0 && negativeNumberArg(arg))) {
           dest = unknown;
         }
-        if ((this._enablePositionalOptions || this._passThroughOptions) && operands.length === 0 && unknown.length === 0) {
+        if (
+          (this._enablePositionalOptions || this._passThroughOptions) &&
+          operands.length === 0 &&
+          unknown.length === 0
+        ) {
           if (this._findCommand(arg)) {
             operands.push(arg);
             unknown.push(...args.slice(i));
@@ -1680,7 +1720,7 @@ Expecting one of '${allowedValues.join("', '")}'`);
       if (this._storeOptionsAsProperties) {
         const result = {};
         const len = this.options.length;
-        for (let i = 0;i < len; i++) {
+        for (let i = 0; i < len; i++) {
           const key = this.options[i].attributeName();
           result[key] = key === this._versionOptionName ? this._version : this[key];
         }
@@ -1689,11 +1729,17 @@ Expecting one of '${allowedValues.join("', '")}'`);
       return this._optionValues;
     }
     optsWithGlobals() {
-      return this._getCommandAndAncestors().reduce((combinedOptions, cmd) => Object.assign(combinedOptions, cmd.opts()), {});
+      return this._getCommandAndAncestors().reduce(
+        (combinedOptions, cmd) => Object.assign(combinedOptions, cmd.opts()),
+        {},
+      );
     }
     error(message, errorOptions) {
-      this._outputConfiguration.outputError(`${message}
-`, this._outputConfiguration.writeErr);
+      this._outputConfiguration.outputError(
+        `${message}
+`,
+        this._outputConfiguration.writeErr,
+      );
       if (typeof this._showHelpAfterError === "string") {
         this._outputConfiguration.writeErr(`${this._showHelpAfterError}
 `);
@@ -1711,7 +1757,10 @@ Expecting one of '${allowedValues.join("', '")}'`);
       this.options.forEach((option) => {
         if (option.envVar && option.envVar in process.env) {
           const optionKey = option.attributeName();
-          if (this.getOptionValue(optionKey) === undefined || ["default", "config", "env"].includes(this.getOptionValueSource(optionKey))) {
+          if (
+            this.getOptionValue(optionKey) === undefined ||
+            ["default", "config", "env"].includes(this.getOptionValueSource(optionKey))
+          ) {
             if (option.required || option.optional) {
               this.emit(`optionEnv:${option.name()}`, process.env[option.envVar]);
             } else {
@@ -1724,13 +1773,25 @@ Expecting one of '${allowedValues.join("', '")}'`);
     _parseOptionsImplied() {
       const dualHelper = new DualOptions(this.options);
       const hasCustomOptionValue = (optionKey) => {
-        return this.getOptionValue(optionKey) !== undefined && !["default", "implied"].includes(this.getOptionValueSource(optionKey));
+        return (
+          this.getOptionValue(optionKey) !== undefined &&
+          !["default", "implied"].includes(this.getOptionValueSource(optionKey))
+        );
       };
-      this.options.filter((option) => option.implied !== undefined && hasCustomOptionValue(option.attributeName()) && dualHelper.valueFromOption(this.getOptionValue(option.attributeName()), option)).forEach((option) => {
-        Object.keys(option.implied).filter((impliedKey) => !hasCustomOptionValue(impliedKey)).forEach((impliedKey) => {
-          this.setOptionValueWithSource(impliedKey, option.implied[impliedKey], "implied");
+      this.options
+        .filter(
+          (option) =>
+            option.implied !== undefined &&
+            hasCustomOptionValue(option.attributeName()) &&
+            dualHelper.valueFromOption(this.getOptionValue(option.attributeName()), option),
+        )
+        .forEach((option) => {
+          Object.keys(option.implied)
+            .filter((impliedKey) => !hasCustomOptionValue(impliedKey))
+            .forEach((impliedKey) => {
+              this.setOptionValueWithSource(impliedKey, option.implied[impliedKey], "implied");
+            });
         });
-      });
     }
     missingArgument(name) {
       const message = `error: missing required argument '${name}'`;
@@ -1750,7 +1811,11 @@ Expecting one of '${allowedValues.join("', '")}'`);
         const optionValue = this.getOptionValue(optionKey);
         const negativeOption = this.options.find((target) => target.negate && optionKey === target.attributeName());
         const positiveOption = this.options.find((target) => !target.negate && optionKey === target.attributeName());
-        if (negativeOption && (negativeOption.presetArg === undefined && optionValue === false || negativeOption.presetArg !== undefined && optionValue === negativeOption.presetArg)) {
+        if (
+          negativeOption &&
+          ((negativeOption.presetArg === undefined && optionValue === false) ||
+            (negativeOption.presetArg !== undefined && optionValue === negativeOption.presetArg))
+        ) {
           return negativeOption;
         }
         return positiveOption || option;
@@ -1768,14 +1833,17 @@ Expecting one of '${allowedValues.join("', '")}'`);
       this.error(message, { code: "commander.conflictingOption" });
     }
     unknownOption(flag) {
-      if (this._allowUnknownOption)
-        return;
+      if (this._allowUnknownOption) return;
       let suggestion = "";
       if (flag.startsWith("--") && this._showSuggestionAfterError) {
         let candidateFlags = [];
         let command = this;
         do {
-          const moreFlags = command.createHelp().visibleOptions(command).filter((option) => option.long).map((option) => option.long);
+          const moreFlags = command
+            .createHelp()
+            .visibleOptions(command)
+            .filter((option) => option.long)
+            .map((option) => option.long);
           candidateFlags = candidateFlags.concat(moreFlags);
           command = command.parent;
         } while (command && !command._enablePositionalOptions);
@@ -1785,8 +1853,7 @@ Expecting one of '${allowedValues.join("', '")}'`);
       this.error(message, { code: "commander.unknownOption" });
     }
     _excessArguments(receivedArgs) {
-      if (this._allowExcessArguments)
-        return;
+      if (this._allowExcessArguments) return;
       const expected = this.registeredArguments.length;
       const s = expected === 1 ? "" : "s";
       const forSubcommand = this.parent ? ` for '${this.name()}'` : "";
@@ -1798,19 +1865,19 @@ Expecting one of '${allowedValues.join("', '")}'`);
       let suggestion = "";
       if (this._showSuggestionAfterError) {
         const candidateNames = [];
-        this.createHelp().visibleCommands(this).forEach((command) => {
-          candidateNames.push(command.name());
-          if (command.alias())
-            candidateNames.push(command.alias());
-        });
+        this.createHelp()
+          .visibleCommands(this)
+          .forEach((command) => {
+            candidateNames.push(command.name());
+            if (command.alias()) candidateNames.push(command.alias());
+          });
         suggestion = suggestSimilar(unknownName, candidateNames);
       }
       const message = `error: unknown command '${unknownName}'${suggestion}`;
       this.error(message, { code: "commander.unknownCommand" });
     }
     version(str, flags, description) {
-      if (str === undefined)
-        return this._version;
+      if (str === undefined) return this._version;
       this._version = str;
       flags = flags || "-V, --version";
       description = description || "output the version number";
@@ -1825,8 +1892,7 @@ Expecting one of '${allowedValues.join("', '")}'`);
       return this;
     }
     description(str, argsDescription) {
-      if (str === undefined && argsDescription === undefined)
-        return this._description;
+      if (str === undefined && argsDescription === undefined) return this._description;
       this._description = str;
       if (argsDescription) {
         this._argsDescription = argsDescription;
@@ -1834,85 +1900,81 @@ Expecting one of '${allowedValues.join("', '")}'`);
       return this;
     }
     summary(str) {
-      if (str === undefined)
-        return this._summary;
+      if (str === undefined) return this._summary;
       this._summary = str;
       return this;
     }
     alias(alias) {
-      if (alias === undefined)
-        return this._aliases[0];
+      if (alias === undefined) return this._aliases[0];
       let command = this;
       if (this.commands.length !== 0 && this.commands[this.commands.length - 1]._executableHandler) {
         command = this.commands[this.commands.length - 1];
       }
-      if (alias === command._name)
-        throw new Error("Command alias can't be the same as its name");
+      if (alias === command._name) throw new Error("Command alias can't be the same as its name");
       const matchingCommand = this.parent?._findCommand(alias);
       if (matchingCommand) {
         const existingCmd = [matchingCommand.name()].concat(matchingCommand.aliases()).join("|");
-        throw new Error(`cannot add alias '${alias}' to command '${this.name()}' as already have command '${existingCmd}'`);
+        throw new Error(
+          `cannot add alias '${alias}' to command '${this.name()}' as already have command '${existingCmd}'`,
+        );
       }
       command._aliases.push(alias);
       return this;
     }
     aliases(aliases) {
-      if (aliases === undefined)
-        return this._aliases;
+      if (aliases === undefined) return this._aliases;
       aliases.forEach((alias) => this.alias(alias));
       return this;
     }
     usage(str) {
       if (str === undefined) {
-        if (this._usage)
-          return this._usage;
+        if (this._usage) return this._usage;
         const args = this.registeredArguments.map((arg) => {
           return humanReadableArgName(arg);
         });
-        return [].concat(this.options.length || this._helpOption !== null ? "[options]" : [], this.commands.length ? "[command]" : [], this.registeredArguments.length ? args : []).join(" ");
+        return []
+          .concat(
+            this.options.length || this._helpOption !== null ? "[options]" : [],
+            this.commands.length ? "[command]" : [],
+            this.registeredArguments.length ? args : [],
+          )
+          .join(" ");
       }
       this._usage = str;
       return this;
     }
     name(str) {
-      if (str === undefined)
-        return this._name;
+      if (str === undefined) return this._name;
       this._name = str;
       return this;
     }
     helpGroup(heading) {
-      if (heading === undefined)
-        return this._helpGroupHeading ?? "";
+      if (heading === undefined) return this._helpGroupHeading ?? "";
       this._helpGroupHeading = heading;
       return this;
     }
     commandsGroup(heading) {
-      if (heading === undefined)
-        return this._defaultCommandGroup ?? "";
+      if (heading === undefined) return this._defaultCommandGroup ?? "";
       this._defaultCommandGroup = heading;
       return this;
     }
     optionsGroup(heading) {
-      if (heading === undefined)
-        return this._defaultOptionGroup ?? "";
+      if (heading === undefined) return this._defaultOptionGroup ?? "";
       this._defaultOptionGroup = heading;
       return this;
     }
     _initOptionGroup(option) {
-      if (this._defaultOptionGroup && !option.helpGroupHeading)
-        option.helpGroup(this._defaultOptionGroup);
+      if (this._defaultOptionGroup && !option.helpGroupHeading) option.helpGroup(this._defaultOptionGroup);
     }
     _initCommandGroup(cmd) {
-      if (this._defaultCommandGroup && !cmd.helpGroup())
-        cmd.helpGroup(this._defaultCommandGroup);
+      if (this._defaultCommandGroup && !cmd.helpGroup()) cmd.helpGroup(this._defaultCommandGroup);
     }
     nameFromFilename(filename) {
       this._name = path.basename(filename, path.extname(filename));
       return this;
     }
     executableDir(path) {
-      if (path === undefined)
-        return this._executableDir;
+      if (path === undefined) return this._executableDir;
       this._executableDir = path;
       return this;
     }
@@ -1922,11 +1984,10 @@ Expecting one of '${allowedValues.join("', '")}'`);
       helper.prepareContext({
         error: context.error,
         helpWidth: context.helpWidth,
-        outputHasColors: context.hasColors
+        outputHasColors: context.hasColors,
       });
       const text = helper.formatHelp(this, helper);
-      if (context.hasColors)
-        return text;
+      if (context.hasColors) return text;
       return this._outputConfiguration.stripColor(text);
     }
     _getOutputContext(contextOptions) {
@@ -1945,8 +2006,7 @@ Expecting one of '${allowedValues.join("', '")}'`);
         helpWidth = this._outputConfiguration.getOutHelpWidth();
       }
       const write = (str) => {
-        if (!hasColors)
-          str = this._outputConfiguration.stripColor(str);
+        if (!hasColors) str = this._outputConfiguration.stripColor(str);
         return baseWrite(str);
       };
       return { error, write, hasColors, helpWidth };
@@ -1961,9 +2021,11 @@ Expecting one of '${allowedValues.join("', '")}'`);
       const eventContext = {
         error: outputContext.error,
         write: outputContext.write,
-        command: this
+        command: this,
       };
-      this._getCommandAndAncestors().reverse().forEach((command) => command.emit("beforeAllHelp", eventContext));
+      this._getCommandAndAncestors()
+        .reverse()
+        .forEach((command) => command.emit("beforeAllHelp", eventContext));
       this.emit("beforeHelp", eventContext);
       let helpInformation = this.helpInformation({ error: outputContext.error });
       if (deprecatedCallback) {
@@ -1982,8 +2044,7 @@ Expecting one of '${allowedValues.join("', '")}'`);
     helpOption(flags, description) {
       if (typeof flags === "boolean") {
         if (flags) {
-          if (this._helpOption === null)
-            this._helpOption = undefined;
+          if (this._helpOption === null) this._helpOption = undefined;
           if (this._defaultOptionGroup) {
             this._initOptionGroup(this._getHelpOption());
           }
@@ -1993,8 +2054,7 @@ Expecting one of '${allowedValues.join("', '")}'`);
         return this;
       }
       this._helpOption = this.createOption(flags ?? "-h, --help", description ?? "display help for command");
-      if (flags || description)
-        this._initOptionGroup(this._helpOption);
+      if (flags || description) this._initOptionGroup(this._helpOption);
       return this;
     }
     _getHelpOption() {
@@ -2076,54 +2136,54 @@ Expecting one of '${allowedValues.join("', '")}'`);
     });
   }
   function useColor() {
-    if (process.env.NO_COLOR || process.env.FORCE_COLOR === "0" || process.env.FORCE_COLOR === "false")
-      return false;
-    if (process.env.FORCE_COLOR || process.env.CLICOLOR_FORCE !== undefined)
-      return true;
+    if (process.env.NO_COLOR || process.env.FORCE_COLOR === "0" || process.env.FORCE_COLOR === "false") return false;
+    if (process.env.FORCE_COLOR || process.env.CLICOLOR_FORCE !== undefined) return true;
     return;
   }
   exports.Command = Command;
   exports.useColor = useColor;
 });
 
-// node_modules/commander/index.js
-var exports_commander = {};
-__exportCjs(exports_commander, {
-  program: () => $program,
-  createCommand: () => $createCommand,
-  createOption: () => $createOption,
-  createArgument: () => $createArgument,
-  Command: () => $Command,
-  Option: () => $Option,
-  Argument: () => $Argument,
-  Help: () => $Help,
-  CommanderError: () => $CommanderError,
-  InvalidArgumentError: () => $InvalidArgumentError,
-  InvalidOptionArgumentError: () => $InvalidOptionArgumentError
-}, {
-  program: (value) => $program = value,
-  createCommand: (value) => $createCommand = value,
-  createOption: (value) => $createOption = value,
-  createArgument: (value) => $createArgument = value,
-  Command: (value) => $Command = value,
-  Option: (value) => $Option = value,
-  Argument: (value) => $Argument = value,
-  Help: (value) => $Help = value,
-  CommanderError: (value) => $CommanderError = value,
-  InvalidArgumentError: (value) => $InvalidArgumentError = value,
-  InvalidOptionArgumentError: (value) => $InvalidOptionArgumentError = value
-});
-
 // src/main.ts
 import process5 from "node:process";
 
 // node_modules/commander/index.js
+var exports_commander = {};
+__exportCjs(
+  exports_commander,
+  {
+    program: () => $program,
+    createCommand: () => $createCommand,
+    createOption: () => $createOption,
+    createArgument: () => $createArgument,
+    Command: () => $Command,
+    Option: () => $Option,
+    Argument: () => $Argument,
+    Help: () => $Help,
+    CommanderError: () => $CommanderError,
+    InvalidArgumentError: () => $InvalidArgumentError,
+    InvalidOptionArgumentError: () => $InvalidOptionArgumentError,
+  },
+  {
+    program: (value) => ($program = value),
+    createCommand: (value) => ($createCommand = value),
+    createOption: (value) => ($createOption = value),
+    createArgument: (value) => ($createArgument = value),
+    Command: (value) => ($Command = value),
+    Option: (value) => ($Option = value),
+    Argument: (value) => ($Argument = value),
+    Help: (value) => ($Help = value),
+    CommanderError: (value) => ($CommanderError = value),
+    InvalidArgumentError: (value) => ($InvalidArgumentError = value),
+    InvalidOptionArgumentError: (value) => ($InvalidOptionArgumentError = value),
+  },
+);
 var { Argument } = require_argument();
 var { Command } = require_command();
 var { CommanderError, InvalidArgumentError } = require_error();
 var { Help } = require_help();
 var { Option } = require_option();
-var $program = new Command;
+var $program = new Command();
 var $createCommand = (name) => new Command(name);
 var $createOption = (flags, description) => new Option(flags, description);
 var $createArgument = (name, description) => new Argument(name, description);
@@ -2147,7 +2207,7 @@ var {
   Command: Command2,
   Argument: Argument2,
   Option: Option2,
-  Help: Help2
+  Help: Help2,
 } = exports_commander;
 
 // src/cli.ts
@@ -2173,7 +2233,7 @@ var GIT_CONFIG_KEYS = [
   "workspace.path",
   "pi-workspace.config",
   "pi-workspace.load",
-  "pi-workspace.path"
+  "pi-workspace.path",
 ];
 var PROMPT_FILE_NAMES = ["APPEND_SYSTEM.md", "SYSTEM.md", "AGENTS.md", "CLAUDE.md"];
 function expandHomeDirectory(filePath, homeDirectoryPath = homedir()) {
@@ -2200,7 +2260,10 @@ function parseRuleLoad(rawLoad) {
     return rawLoad.trim();
   }
   if (Array.isArray(rawLoad)) {
-    const validPaths = rawLoad.filter((item) => typeof item === "string").map((item) => item.trim()).filter((item) => item.length > 0);
+    const validPaths = rawLoad
+      .filter((item) => typeof item === "string")
+      .map((item) => item.trim())
+      .filter((item) => item.length > 0);
     if (validPaths.length > 0) {
       return validPaths;
     }
@@ -2211,7 +2274,11 @@ function parseWorkspaceConfig(settings) {
   if (typeof settings !== "object" || settings === null) {
     return;
   }
-  const rawConfig = Array.isArray(settings) ? { configs: settings } : Reflect.get(settings, CLAUDE_WORKSPACE_CONFIG_KEY) ?? Reflect.get(settings, PI_WORKSPACE_CONFIG_KEY) ?? settings;
+  const rawConfig = Array.isArray(settings)
+    ? { configs: settings }
+    : (Reflect.get(settings, CLAUDE_WORKSPACE_CONFIG_KEY) ??
+      Reflect.get(settings, PI_WORKSPACE_CONFIG_KEY) ??
+      settings);
   if (typeof rawConfig !== "object" || rawConfig === null) {
     return;
   }
@@ -2249,7 +2316,10 @@ function parseWorkspaceConfig(settings) {
 }
 function normalizePathSegments(inputPath, homeDirectoryPath) {
   const expanded = expandHomeDirectory(inputPath, homeDirectoryPath);
-  return expanded.split(/[/\\]+/).map((segment) => segment.trim()).filter((segment) => segment.length > 0);
+  return expanded
+    .split(/[/\\]+/)
+    .map((segment) => segment.trim())
+    .filter((segment) => segment.length > 0);
 }
 function matchWorkspacePatternWithCaptures(pattern, targetPath, homeDirectoryPath) {
   const patternSegments = normalizePathSegments(pattern, homeDirectoryPath);
@@ -2273,13 +2343,13 @@ function matchWorkspacePatternWithCaptures(pattern, targetPath, homeDirectoryPat
         return {
           isMatch: true,
           captures,
-          projectName: targetSegments[targetSegments.length - 1]
+          projectName: targetSegments[targetSegments.length - 1],
         };
       }
       pIdx++;
       const nextPatSeg = patternSegments[pIdx];
       let matchedIdx = -1;
-      for (let i = tIdx;i < targetSegments.length; i++) {
+      for (let i = tIdx; i < targetSegments.length; i++) {
         if (targetSegments[i] === nextPatSeg || nextPatSeg === "*") {
           matchedIdx = i;
           break;
@@ -2305,7 +2375,7 @@ function matchWorkspacePatternWithCaptures(pattern, targetPath, homeDirectoryPat
       if (!match) {
         return { isMatch: false, captures: [] };
       }
-      for (let i = 1;i < match.length; i++) {
+      for (let i = 1; i < match.length; i++) {
         const cap = match[i];
         if (cap !== undefined) {
           captures.push(cap);
@@ -2327,13 +2397,16 @@ function matchWorkspacePatternWithCaptures(pattern, targetPath, homeDirectoryPat
   return {
     isMatch,
     captures,
-    projectName
+    projectName,
   };
 }
 function interpolatePathPlaceholders(loadPath, projectName, captures) {
   let result = loadPath;
   if (projectName !== undefined) {
-    result = result.replaceAll("[project]", projectName).replaceAll(":project", projectName).replaceAll("[name]", projectName);
+    result = result
+      .replaceAll("[project]", projectName)
+      .replaceAll(":project", projectName)
+      .replaceAll("[name]", projectName);
   }
   if (captures !== undefined && captures.length > 0) {
     captures.forEach((capture, index) => {
@@ -2351,7 +2424,7 @@ function parseSkillFrontmatter(content) {
   const lines = match[1].split(/\r?\n/);
   let name;
   let description;
-  for (let i = 0;i < lines.length; i++) {
+  for (let i = 0; i < lines.length; i++) {
     const rawLine = lines[i] ?? "";
     const nameMatch = rawLine.match(/^name:\s*(.+)$/);
     if (nameMatch && nameMatch[1]) {
@@ -2391,7 +2464,12 @@ function findPromptFile(directoryPath, checkFileExists = existsSync) {
   }
   return;
 }
-function scanLayerAssets(directoryPath, checkFileExists = existsSync, directoryReader = (dirPath) => readdirSync(dirPath), fileReader = (filePath) => readFileSync(filePath, "utf-8")) {
+function scanLayerAssets(
+  directoryPath,
+  checkFileExists = existsSync,
+  directoryReader = (dirPath) => readdirSync(dirPath),
+  fileReader = (filePath) => readFileSync(filePath, "utf-8"),
+) {
   const promptPath = findPromptFile(directoryPath, checkFileExists);
   const promptFileName = promptPath ? basename(promptPath) : undefined;
   let promptContent;
@@ -2416,13 +2494,13 @@ function scanLayerAssets(directoryPath, checkFileExists = existsSync, directoryR
             skills.push({
               name: frontmatter.name ?? entry,
               description: frontmatter.description ?? `Skill in ${entry}`,
-              path: skillFilePath
+              path: skillFilePath,
             });
           } catch {
             skills.push({
               name: entry,
               description: `Skill in ${entry}`,
-              path: skillFilePath
+              path: skillFilePath,
             });
           }
         } else if (entry.endsWith(".md") && checkFileExists(singleFileSkillPath)) {
@@ -2433,13 +2511,13 @@ function scanLayerAssets(directoryPath, checkFileExists = existsSync, directoryR
             skills.push({
               name: frontmatter.name ?? skillName,
               description: frontmatter.description ?? `Skill in ${skillName}`,
-              path: singleFileSkillPath
+              path: singleFileSkillPath,
             });
           } catch {
             skills.push({
               name: skillName,
               description: `Skill in ${skillName}`,
-              path: singleFileSkillPath
+              path: singleFileSkillPath,
             });
           }
         }
@@ -2462,10 +2540,10 @@ function scanLayerAssets(directoryPath, checkFileExists = existsSync, directoryR
     } catch {}
   }
   return {
-    ...promptFileName !== undefined ? { promptFileName } : {},
-    ...promptContent !== undefined ? { promptContent } : {},
+    ...(promptFileName !== undefined ? { promptFileName } : {}),
+    ...(promptContent !== undefined ? { promptContent } : {}),
     skills,
-    promptNames
+    promptNames,
   };
 }
 function findMainRepositoryRoot(startDirectory) {
@@ -2505,7 +2583,7 @@ function findMainRepositoryRoot(startDirectory) {
 function stripGitComment(line) {
   let isInDoubleQuote = false;
   let isInSingleQuote = false;
-  for (let i = 0;i < line.length; i++) {
+  for (let i = 0; i < line.length; i++) {
     const char = line[i];
     if (char === '"' && !isInSingleQuote) {
       isInDoubleQuote = !isInDoubleQuote;
@@ -2531,7 +2609,8 @@ function parseGitConfigLoads(configContent) {
     const sectionMatch = cleanLine.match(/^\[\s*([a-zA-Z0-9_\-.]+)(?:\s+.*)?\]$/);
     if (sectionMatch) {
       const sectionName = (sectionMatch[1] ?? "").toLowerCase();
-      isInTargetSection = sectionName === "claude-workspace" || sectionName === "workspace" || sectionName === "pi-workspace";
+      isInTargetSection =
+        sectionName === "claude-workspace" || sectionName === "workspace" || sectionName === "pi-workspace";
       continue;
     }
     if (!isInTargetSection) {
@@ -2541,10 +2620,16 @@ function parseGitConfigLoads(configContent) {
     if (keyValueMatch) {
       const keyName = (keyValueMatch[1] ?? "").toLowerCase();
       let rawValue = (keyValueMatch[2] ?? "").trim();
-      if (rawValue.startsWith('"') && rawValue.endsWith('"') || rawValue.startsWith("'") && rawValue.endsWith("'")) {
+      if (
+        (rawValue.startsWith('"') && rawValue.endsWith('"')) ||
+        (rawValue.startsWith("'") && rawValue.endsWith("'"))
+      ) {
         rawValue = rawValue.slice(1, -1).trim();
       }
-      const pathSegments = rawValue.split(",").map((segment) => segment.trim()).filter((segment) => segment.length > 0);
+      const pathSegments = rawValue
+        .split(",")
+        .map((segment) => segment.trim())
+        .filter((segment) => segment.length > 0);
       if (keyName === "config") {
         for (const segment of pathSegments) {
           configValues.push(segment);
@@ -2574,12 +2659,18 @@ function readGitConfigLoads(repositoryRoot, options) {
       const output = execFileSync("git", ["config", "--get-all", configKey], {
         cwd: repositoryRoot,
         encoding: "utf-8",
-        stdio: ["ignore", "pipe", "ignore"]
+        stdio: ["ignore", "pipe", "ignore"],
       });
       const parsed = [];
-      const lines = output.split(/\r?\n/).map((line) => line.trim()).filter((line) => line.length > 0);
+      const lines = output
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter((line) => line.length > 0);
       for (const line of lines) {
-        const splitItems = line.split(",").map((item) => item.trim()).filter((item) => item.length > 0);
+        const splitItems = line
+          .split(",")
+          .map((item) => item.trim())
+          .filter((item) => item.length > 0);
         for (const item of splitItems) {
           parsed.push(item);
         }
@@ -2641,7 +2732,7 @@ function loadGitWorkspaceConfig(directory, options) {
   if (firstRaw) {
     const expandedFirst = expandHomeDirectory(firstRaw, homeDirectoryPath);
     const resolvedFirst = isAbsolute(expandedFirst) ? expandedFirst : resolve(mainRepositoryRoot, expandedFirst);
-    if (firstRaw.endsWith(".json") || checkFileExists(resolvedFirst) && resolvedFirst.endsWith(".json")) {
+    if (firstRaw.endsWith(".json") || (checkFileExists(resolvedFirst) && resolvedFirst.endsWith(".json"))) {
       try {
         const fileContent = fileReader(resolvedFirst);
         const parsedJson = JSON.parse(fileContent);
@@ -2654,15 +2745,18 @@ function loadGitWorkspaceConfig(directory, options) {
               const exp = expandHomeDirectory(target, homeDirectoryPath);
               return isAbsolute(exp) ? exp : resolve(jsonDir, exp);
             });
-            const ruleLoad = normalizedTargets.length === 1 && normalizedTargets[0] !== undefined ? normalizedTargets[0] : normalizedTargets;
+            const ruleLoad =
+              normalizedTargets.length === 1 && normalizedTargets[0] !== undefined
+                ? normalizedTargets[0]
+                : normalizedTargets;
             return {
               when: rule.when,
-              load: ruleLoad
+              load: ruleLoad,
             };
           });
           return {
             configs: normalizedRules,
-            gitConfigValue: resolvedFirst
+            gitConfigValue: resolvedFirst,
           };
         }
       } catch (error) {
@@ -2687,10 +2781,10 @@ function loadGitWorkspaceConfig(directory, options) {
     configs: [
       {
         when: ruleWhen,
-        load: ruleLoad
-      }
+        load: ruleLoad,
+      },
     ],
-    gitConfigValue: rawLoads.length === 1 && rawLoads[0] !== undefined ? rawLoads[0] : rawLoads
+    gitConfigValue: rawLoads.length === 1 && rawLoads[0] !== undefined ? rawLoads[0] : rawLoads,
   };
 }
 function resolveMatchedWorkspaceLayers(currentWorkingDirectory, options) {
@@ -2705,12 +2799,20 @@ function resolveMatchedWorkspaceLayers(currentWorkingDirectory, options) {
   const mainRepositoryRoot = findMainRepositoryRoot(currentWorkingDirectory);
   const matchedList = [];
   for (const rule of rules) {
-    const directMatch = matchWorkspacePatternWithCaptures(rule.when, currentWorkingDirectory, options?.homeDirectoryPath);
-    const worktreeMatch = !directMatch.isMatch && mainRepositoryRoot !== undefined ? matchWorkspacePatternWithCaptures(rule.when, mainRepositoryRoot, options?.homeDirectoryPath) : undefined;
+    const directMatch = matchWorkspacePatternWithCaptures(
+      rule.when,
+      currentWorkingDirectory,
+      options?.homeDirectoryPath,
+    );
+    const worktreeMatch =
+      !directMatch.isMatch && mainRepositoryRoot !== undefined
+        ? matchWorkspacePatternWithCaptures(rule.when, mainRepositoryRoot, options?.homeDirectoryPath)
+        : undefined;
     const match = directMatch.isMatch ? directMatch : worktreeMatch?.isMatch ? worktreeMatch : undefined;
     if (match) {
       const targetPaths = Array.isArray(rule.load) ? rule.load : [rule.load];
-      const projectName = match.projectName ?? (mainRepositoryRoot ? basename(mainRepositoryRoot) : basename(currentWorkingDirectory));
+      const projectName =
+        match.projectName ?? (mainRepositoryRoot ? basename(mainRepositoryRoot) : basename(currentWorkingDirectory));
       for (const rawPath of targetPaths) {
         const interpolatedPath = interpolatePathPlaceholders(rawPath, projectName, match.captures);
         const expanded = expandHomeDirectory(interpolatedPath, options?.homeDirectoryPath);
@@ -2722,10 +2824,10 @@ function resolveMatchedWorkspaceLayers(currentWorkingDirectory, options) {
             matchedList.push({
               when: rule.when,
               load: resolvedDirectory,
-              ...scan.promptFileName !== undefined ? { promptFileName: scan.promptFileName } : {},
-              ...scan.promptContent !== undefined ? { promptContent: scan.promptContent } : {},
+              ...(scan.promptFileName !== undefined ? { promptFileName: scan.promptFileName } : {}),
+              ...(scan.promptContent !== undefined ? { promptContent: scan.promptContent } : {}),
               skills: scan.skills,
-              promptNames: scan.promptNames
+              promptNames: scan.promptNames,
             });
           }
         }
@@ -2756,7 +2858,7 @@ function formatWorkspaceReport(details, isAgent = isAgentMode(), homeDirectoryPa
     for (const config of details.configs) {
       const parts = [
         `when=${collapseHomeDirectory(config.when, homeDirectoryPath)}`,
-        `load=${collapseHomeDirectory(config.load, homeDirectoryPath)}`
+        `load=${collapseHomeDirectory(config.load, homeDirectoryPath)}`,
       ];
       if (config.promptFileName) {
         parts.push(`prompt=${config.promptFileName}`);
@@ -2825,15 +2927,17 @@ ${layer.promptContent.trim()}`);
   if (allSkills.length > 0) {
     const skillListLines = [
       "## Out-of-Tree Workspace Skills",
-      "The following project skills are available in this workspace:"
+      "The following project skills are available in this workspace:",
     ];
     for (const skill of allSkills) {
       skillListLines.push(`- **${skill.name}**: ${skill.description} (\`${skill.path}\`)`);
     }
     skillListLines.push(`
 When you need to use one of these skills, read its SKILL.md file for instructions and execute any bundled scripts or references.`);
-    sections.push(skillListLines.join(`
-`));
+    sections.push(
+      skillListLines.join(`
+`),
+    );
   }
   return sections.join(`
 
@@ -2879,7 +2983,7 @@ function formatCommandTree(rootCommand) {
       label: hasChildren ? cmd.name() : `${cmd.name()} ${cmd.usage()}`.trim(),
       description: cmd.description(),
       isGroup: hasChildren,
-      prefix: `${prefix}${marker}`
+      prefix: `${prefix}${marker}`,
     });
     if (hasChildren) {
       subcommands.forEach((child, index) => {
@@ -2965,8 +3069,8 @@ async function handleSessionStart(options = {}) {
   }
   const details = {
     cwd: targetCwd,
-    ...gitConfig?.gitConfigValue !== undefined ? { gitConfigValue: gitConfig.gitConfigValue } : {},
-    configs: layers
+    ...(gitConfig?.gitConfigValue !== undefined ? { gitConfigValue: gitConfig.gitConfigValue } : {}),
+    configs: layers,
   };
   const systemMessage = `
 
@@ -2974,18 +3078,20 @@ ${formatWorkspaceReport(details)}`;
   const additionalContext = formatSessionAdditionalContext(layers);
   return {
     systemMessage,
-    ...additionalContext.length > 0 ? {
-      hookSpecificOutput: {
-        hookEventName: "SessionStart",
-        additionalContext
-      }
-    } : {}
+    ...(additionalContext.length > 0
+      ? {
+          hookSpecificOutput: {
+            hookEventName: "SessionStart",
+            additionalContext,
+          },
+        }
+      : {}),
   };
 }
 
 // src/cli.ts
 function createCli() {
-  const program = new Command2;
+  const program = new Command2();
   program.name("claude-workspace").description("Hierarchical out-of-tree workspaces for Claude Code").version("1.0.0");
   program.configureHelp({
     formatHelp(cmd, helper) {
@@ -3021,85 +3127,101 @@ Usage: ${helper.commandUsage(cmd)}`;
       if (optionsText.length > 0) {
         sections.push(optionsText);
       }
-      return sections.join(`
+      return (
+        sections.join(`
 
-`) + `
-`;
-    }
+`) +
+        `
+`
+      );
+    },
   });
   const hookCommand = program.command("hook").description("Lifecycle hooks for Claude Code");
-  hookCommand.command("session-start").description("Execute Claude Code SessionStart lifecycle hook").option("-c, --cwd <path>", "Target working directory").action(async (options) => {
-    const output = await handleSessionStart({
-      cwd: options.cwd ? resolve2(options.cwd) : undefined
+  hookCommand
+    .command("session-start")
+    .description("Execute Claude Code SessionStart lifecycle hook")
+    .option("-c, --cwd <path>", "Target working directory")
+    .action(async (options) => {
+      const output = await handleSessionStart({
+        cwd: options.cwd ? resolve2(options.cwd) : undefined,
+      });
+      process4.stdout.write(
+        JSON.stringify(output, null, 2) +
+          `
+`,
+      );
     });
-    process4.stdout.write(JSON.stringify(output, null, 2) + `
-`);
-  });
   const workspaceCommand = program.command("workspace").description("Inspect and manage workspaces");
-  workspaceCommand.command("inspect [path]").description("Inspect resolved workspace layers for a directory").action((targetPathArg) => {
-    const targetPath = targetPathArg ? resolve2(targetPathArg) : process4.cwd();
-    const gitConfig = loadGitWorkspaceConfig(targetPath);
-    const layers = resolveMatchedWorkspaceLayers(targetPath);
-    if (layers.length === 0) {
-      if (isAgentMode()) {
-        console.log(`ERR: no workspace matched for ${collapseHomeDirectory(targetPath)}`);
-      } else {
-        console.log(`No workspace configuration matched for ${collapseHomeDirectory(targetPath)}`);
+  workspaceCommand
+    .command("inspect [path]")
+    .description("Inspect resolved workspace layers for a directory")
+    .action((targetPathArg) => {
+      const targetPath = targetPathArg ? resolve2(targetPathArg) : process4.cwd();
+      const gitConfig = loadGitWorkspaceConfig(targetPath);
+      const layers = resolveMatchedWorkspaceLayers(targetPath);
+      if (layers.length === 0) {
+        if (isAgentMode()) {
+          console.log(`ERR: no workspace matched for ${collapseHomeDirectory(targetPath)}`);
+        } else {
+          console.log(`No workspace configuration matched for ${collapseHomeDirectory(targetPath)}`);
+        }
+        return;
       }
-      return;
-    }
-    const details = {
-      cwd: targetPath,
-      ...gitConfig?.gitConfigValue !== undefined ? { gitConfigValue: gitConfig.gitConfigValue } : {},
-      configs: layers
-    };
-    console.log(formatWorkspaceReport(details));
-  });
-  workspaceCommand.command("list [path]").description("List configured workspace rules and Git config values").action((targetPathArg) => {
-    const targetPath = targetPathArg ? resolve2(targetPathArg) : process4.cwd();
-    const gitConfig = loadGitWorkspaceConfig(targetPath);
-    const isAgent = isAgentMode();
-    if (!gitConfig) {
+      const details = {
+        cwd: targetPath,
+        ...(gitConfig?.gitConfigValue !== undefined ? { gitConfigValue: gitConfig.gitConfigValue } : {}),
+        configs: layers,
+      };
+      console.log(formatWorkspaceReport(details));
+    });
+  workspaceCommand
+    .command("list [path]")
+    .description("List configured workspace rules and Git config values")
+    .action((targetPathArg) => {
+      const targetPath = targetPathArg ? resolve2(targetPathArg) : process4.cwd();
+      const gitConfig = loadGitWorkspaceConfig(targetPath);
+      const isAgent = isAgentMode();
+      if (!gitConfig) {
+        if (isAgent) {
+          console.log(`ERR: no workspace configuration found in git for ${collapseHomeDirectory(targetPath)}`);
+        } else {
+          console.log(`No workspace configuration found in git for ${collapseHomeDirectory(targetPath)}`);
+        }
+        return;
+      }
       if (isAgent) {
-        console.log(`ERR: no workspace configuration found in git for ${collapseHomeDirectory(targetPath)}`);
+        console.log(`gitConfigValue: ${JSON.stringify(gitConfig.gitConfigValue)}`);
+        if (gitConfig.configs) {
+          for (const rule of gitConfig.configs) {
+            console.log(`* rule: when=${rule.when} load=${JSON.stringify(rule.load)}`);
+          }
+        }
       } else {
-        console.log(`No workspace configuration found in git for ${collapseHomeDirectory(targetPath)}`);
-      }
-      return;
-    }
-    if (isAgent) {
-      console.log(`gitConfigValue: ${JSON.stringify(gitConfig.gitConfigValue)}`);
-      if (gitConfig.configs) {
-        for (const rule of gitConfig.configs) {
-          console.log(`* rule: when=${rule.when} load=${JSON.stringify(rule.load)}`);
+        console.log(`Git Config Value:`);
+        if (Array.isArray(gitConfig.gitConfigValue)) {
+          for (const val of gitConfig.gitConfigValue) {
+            console.log(`  - ${collapseHomeDirectory(val)}`);
+          }
+        } else if (typeof gitConfig.gitConfigValue === "string") {
+          console.log(`  ${collapseHomeDirectory(gitConfig.gitConfigValue)}`);
         }
-      }
-    } else {
-      console.log(`Git Config Value:`);
-      if (Array.isArray(gitConfig.gitConfigValue)) {
-        for (const val of gitConfig.gitConfigValue) {
-          console.log(`  - ${collapseHomeDirectory(val)}`);
-        }
-      } else if (typeof gitConfig.gitConfigValue === "string") {
-        console.log(`  ${collapseHomeDirectory(gitConfig.gitConfigValue)}`);
-      }
-      if (gitConfig.configs && gitConfig.configs.length > 0) {
-        console.log(`
+        if (gitConfig.configs && gitConfig.configs.length > 0) {
+          console.log(`
 Configured Rules:`);
-        for (const rule of gitConfig.configs) {
-          console.log(`  when: ${collapseHomeDirectory(rule.when)}`);
-          if (Array.isArray(rule.load)) {
-            console.log("  load:");
-            for (const l of rule.load) {
-              console.log(`    - ${collapseHomeDirectory(l)}`);
+          for (const rule of gitConfig.configs) {
+            console.log(`  when: ${collapseHomeDirectory(rule.when)}`);
+            if (Array.isArray(rule.load)) {
+              console.log("  load:");
+              for (const l of rule.load) {
+                console.log(`    - ${collapseHomeDirectory(l)}`);
+              }
+            } else if (typeof rule.load === "string") {
+              console.log(`  load: ${collapseHomeDirectory(rule.load)}`);
             }
-          } else if (typeof rule.load === "string") {
-            console.log(`  load: ${collapseHomeDirectory(rule.load)}`);
           }
         }
       }
-    }
-  });
+    });
   return program;
 }
 function runCli(argv = process4.argv) {
